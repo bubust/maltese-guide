@@ -1,0 +1,324 @@
+/* ==========================================
+   CSS 變數 / Reset / 版面 / 字級
+   ========================================== */
+:root {
+  --paper: #eaeeed;
+  --card: #ffffff;
+  --ink: #13201f;
+  --ink-2: #3d4f4d;
+  --muted: #6d7d7b;
+  --line: #ccd7d4;
+  --pine: #0e4a44;
+  --pine-soft: #dceae7;
+  --danger: #b32d22;
+  --danger-soft: #fbeae8;
+  --amber: #8a6a12;
+  --amber-soft: #f6eed6;
+  --radius: 3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 12px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size: 16px;
+  line-height: 1.95;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* --- 版面 --- */
+.wrap {
+  display: block;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px 120px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(234,238,237,.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  margin: 0 -16px 0;
+  padding: 8px 16px;
+}
+nav.toc ul {
+  list-style: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+nav.toc li { display: inline-block; margin-right: 4px; }
+nav.toc a {
+  display: inline-block;
+  padding: 5px 11px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+nav.toc a:hover, nav.toc a:focus {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--pine);
+}
+nav.toc a.sos { color: var(--danger); font-weight: 700; }
+:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+
+section {
+  padding: 52px 0 8px;
+  border-top: 1px solid var(--line);
+}
+section:first-of-type { border-top: none; }
+.col { max-width: 70ch; }
+
+/* --- 字級 --- */
+h1 {
+  font-size: clamp(28px,6.2vw,46px);
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin: 0 0 14px;
+}
+h2 {
+  font-size: clamp(21px,3.6vw,28px);
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin: 0 0 6px;
+}
+h3 { font-size: 18px; font-weight: 700; margin: 34px 0 8px; color: var(--pine); }
+h4 { font-size: 15.5px; font-weight: 700; margin: 20px 0 4px; }
+p { margin: 0 0 14px; }
+.lede { font-size: 17px; color: var(--ink-2); margin-bottom: 26px; }
+.kicker { font-size: 13px; color: var(--muted); margin: 0 0 2px; letter-spacing: .04em; }
+strong { font-weight: 700; }
+a { color: var(--pine); }
+.danger { color: var(--danger); }
+
+/* ==========================================
+   Hero vitals 表格
+   ========================================== */
+.vitals {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.vitals .r { display: table-row; }
+.vitals .c {
+  display: table-cell;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.vitals .r:last-child .c { border-bottom: none; }
+.vitals .k { width: 34%; color: var(--muted); font-size: 13.5px; background: #f5f8f7; }
+.vitals .v { font-weight: 600; font-size: 14.5px; }
+
+/* ==========================================
+   Box 元件
+   ========================================== */
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  margin: 18px 0;
+  page-break-inside: avoid;
+}
+.box.red   { border-color: #e6b3ad; background: var(--danger-soft); }
+.box.red h4, .box.red h3 { color: var(--danger); }
+.box.amber { border-color: #e0cf9d; background: var(--amber-soft); }
+.box.amber h4 { color: var(--amber); }
+.box.pine  { border-color: #a9cbc5; background: var(--pine-soft); }
+.box h4:first-child { margin-top: 0; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+
+ul, ol { margin: 0 0 14px; padding-left: 1.35em; }
+li { margin-bottom: 7px; }
+
+/* 前中後 phase */
+.phase {
+  border-left: 3px solid var(--line);
+  padding: 2px 0 2px 16px;
+  margin: 16px 0;
+}
+.phase.pre  { border-left-color: #9db8b4; }
+.phase.mid  { border-left-color: var(--pine); }
+.phase.post { border-left-color: var(--amber); }
+.phase .tag { font-weight: 800; font-size: 13px; color: var(--muted); display: block; margin-bottom: 2px; }
+.phase.mid .tag  { color: var(--pine); }
+.phase.post .tag { color: var(--amber); }
+
+/* ==========================================
+   訓練卡 (details/summary)
+   ========================================== */
+.drill {
+  background: var(--card);
+  border: 1px solid var(--line);
+  margin: 26px 0;
+  page-break-inside: avoid;
+}
+.drill > summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 16.5px;
+  list-style: none;
+  display: block;
+  position: relative;
+  padding-right: 52px;
+}
+.drill > summary::-webkit-details-marker { display: none; }
+.drill > summary::after {
+  content: "＋";
+  position: absolute;
+  right: 18px;
+  top: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 19px;
+}
+.drill[open] > summary::after { content: "－"; }
+.drill[open] > summary { border-bottom: 1px solid var(--line); background: #f5f8f7; }
+.drill .body { padding: 4px 18px 18px; }
+.drill .why { font-size: 14px; color: var(--muted); font-weight: 400; display: block; margin-top: 2px; }
+
+/* ==========================================
+   表格
+   ========================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14.5px;
+  background: var(--card);
+  display: table;
+}
+th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #eff4f3; font-weight: 700; font-size: 13.5px; }
+tbody tr:nth-child(even) { background: #f8faf9; }
+.scroll { overflow-x: auto; }
+
+/* ==========================================
+   進度追蹤
+   ========================================== */
+.track { margin: 12px 0; }
+.track label {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.track input { margin-right: 9px; transform: translateY(1px); accent-color: var(--pine); }
+.track input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+/* ==========================================
+   互動工具
+   ========================================== */
+.tool { background: var(--card); border: 1px solid var(--line); padding: 18px 20px; margin: 20px 0; }
+.tool label { display: block; font-size: 13.5px; color: var(--muted); margin: 10px 0 3px; }
+.tool input, .tool select {
+  font: inherit;
+  font-size: 15px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  background: #fbfcfc;
+  width: 100%;
+  max-width: 260px;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.out { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 15px; }
+.out b { font-size: 22px; color: var(--pine); font-weight: 800; }
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 9px 18px;
+  border: 1px solid var(--pine);
+  background: var(--pine);
+  color: #fff;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--pine); }
+
+/* 3秒計時器 */
+#beat { font-size: 44px; font-weight: 800; color: var(--pine); line-height: 1.2; font-variant-numeric: tabular-nums; }
+#beatmsg { font-size: 14px; color: var(--muted); min-height: 1.6em; }
+
+/* ==========================================
+   SVG 圖說 / 急救浮鈕
+   ========================================== */
+figure { margin: 22px 0; background: var(--card); border: 1px solid var(--line); padding: 14px; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.75; }
+
+#sos {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 60;
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 15px;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 14px rgba(0,0,0,.22);
+}
+
+hr.soft { border: none; border-top: 1px solid var(--line); margin: 30px 0; }
+.foot { font-size: 13.5px; color: var(--muted); padding: 40px 0 0; }
+
+/* ==========================================
+   列印 / PDF
+   ========================================== */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; font-size: 10.5pt; line-height: 1.75; }
+  nav.toc, #sos, #printbtn, #reset, #beattool button { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .col { max-width: none; }
+  section { padding: 18px 0 0; page-break-before: auto; }
+  h2 { page-break-after: avoid; font-size: 17pt; }
+  h3, h4 { page-break-after: avoid; }
+  .box, figure, table, .drill, .phase, .tool { page-break-inside: avoid; }
+  .drill { border: 1px solid #999; margin: 14px 0; }
+  .drill > summary { background: #eee !important; border-bottom: 1px solid #999; }
+  .drill > summary::after { content: "" !important; }
+  .drill .body { display: block !important; }
+  details:not([open]) > .body { display: block !important; }
+  a { color: #000; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
+  .scroll { overflow: visible; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .track input { -webkit-appearance: checkbox; }
+}
