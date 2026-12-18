@@ -220,6 +220,23 @@ th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; ver
 th { background: #eff4f3; font-weight: 700; font-size: 13.5px; }
 tbody tr:nth-child(even) { background: #f8faf9; }
 .scroll { overflow-x: auto; }
+@media screen and (max-width: 600px) {
+  .scroll table { font-size: 14px; line-height: 1.75; }
+  .scroll th, .scroll td { padding: 7px 8px; overflow-wrap: anywhere; }
+}
+
+/* 收藏來源標籤 */
+a.src {
+  display: inline-block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 1px 8px;
+  border: 1px solid #a9cbc5;
+  border-radius: var(--radius);
+  background: var(--pine-soft);
+  text-decoration: none;
+}
+a.src:hover { border-color: var(--pine); }
 
 /* ==========================================
    進度追蹤

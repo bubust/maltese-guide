@@ -23,7 +23,7 @@
      ============================================= */
   var groups = document.querySelectorAll('.track[data-g]');
   groups.forEach(function (g) {
-    var key = 'maltese:' + g.dataset.g;
+    var key = 'poodle:' + g.dataset.g;
     var boxes = g.querySelectorAll('input[type=checkbox]');
     store.get(key).then(function (v) {
       if (!v) return;
@@ -46,7 +46,7 @@
       groups.forEach(function (g) {
         var boxes = g.querySelectorAll('input[type=checkbox]');
         var arr = []; boxes.forEach(function () { arr.push(false); });
-        store.set('maltese:' + g.dataset.g, JSON.stringify(arr));
+        store.set('poodle:' + g.dataset.g, JSON.stringify(arr));
       });
     });
   }
